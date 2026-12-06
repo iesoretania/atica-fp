@@ -4,6 +4,10 @@ CHANGELOG
 Este documento es un registro de los cambios más relevantes hechos a la plataforma
 en las distintas versiones de la misma.
 
+7.7.4 (2026-12-06)
+------------------
+* chore(security): Actualizadas las dependencias a sus últimas versiones compatibles (Symfony 6.4, Twig...) para corregir los avisos de seguridad que detectaba `composer audit`
+
 7.7.3 (2026-11-06)
 ------------------
 * feat: Nueva variable de entorno `APP_TIMEZONE` (por defecto `Europe/Madrid`) que fija la zona horaria de la aplicación en la web y en la consola, sin depender del `php.ini` ni del sistema; si se deja vacía se usa la de PHP
