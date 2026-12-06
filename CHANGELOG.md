@@ -4,6 +4,10 @@ CHANGELOG
 Este documento es un registro de los cambios más relevantes hechos a la plataforma
 en las distintas versiones de la misma.
 
+8.2.1 (2026-12-06)
+------------------
+* chore(security): Actualizadas las dependencias a sus últimas versiones compatibles (Symfony 7.4.25, Twig 3.31, Symfony UX 2.36.3, Doctrine...) para corregir los 54 avisos de seguridad que detectaba `composer audit`, entre ellos dos de gravedad alta en `symfony/http-client` y `symfony/security-http`
+
 8.2.0 (2026-11-18)
 ------------------
 * feat: Nueva variable de entorno `APP_PERSON_SEARCH_PARTIAL` (por defecto `false`, como hasta ahora) que permite buscar personas en los selectores (tutores laborales de FCT, FP dual y FFEOE, gerentes de empresas...) por parte del nombre, de los apellidos o del identificador, en cualquier orden y sin distinguir mayúsculas; sigue ofreciendo crear una persona nueva
