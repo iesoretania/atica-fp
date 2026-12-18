@@ -4,6 +4,10 @@ CHANGELOG
 Este documento es un registro de los cambios más relevantes hechos a la plataforma
 en las distintas versiones de la misma.
 
+8.2.2 (2026-12-18)
+------------------
+* fix: El informe del tutor laboral de FCT mostraba caracteres corruptos en el día y el año de la fecha y en el nombre de la firma cuando se habían rellenado los «otros aspectos» de la valoración
+
 8.2.1 (2026-12-06)
 ------------------
 * chore(security): Actualizadas las dependencias a sus últimas versiones compatibles (Symfony 7.4.25, Twig 3.31, Symfony UX 2.36.3, Doctrine...) para corregir los 54 avisos de seguridad que detectaba `composer audit`, entre ellos dos de gravedad alta en `symfony/http-client` y `symfony/security-http`

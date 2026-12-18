@@ -193,6 +193,12 @@ class FinalReportController extends AbstractController
                 $mpdf->WriteText(108 + $agreementEnrollment->getReport()->getOther2() * 35.0, 173.5, 'X');
             }
 
+            // Todos los WriteText deben ir antes del primer pdfWriteFixedPosHTML: el HTML cambia el tipo de letra
+            // activo del PDF y mPDF no lo restaura, por lo que los textos posteriores saldrían corruptos
+            $mpdf->WriteText(104.6, 247.6, $agreementEnrollment->getReport()->getSignDate()->format('d'));
+            $mpdf->WriteText(154.4, 247.6, $agreementEnrollment->getReport()->getSignDate()->format('y'));
+            $mpdf->WriteText(89, 275.6, $agreementEnrollment->getWorkTutor()->__toString());
+
             if (!empty($agreementEnrollment->getReport()->getOtherDescription1()) && $agreementEnrollment->getReport()->getOther1() !== null) {
                 TrackingCalendarController::pdfWriteFixedPosHTML(
                     $mpdf,
@@ -218,10 +224,6 @@ class FinalReportController extends AbstractController
                     'left'
                 );
             }
-
-            $mpdf->WriteText(104.6, 247.6, $agreementEnrollment->getReport()->getSignDate()->format('d'));
-            $mpdf->WriteText(154.4, 247.6, $agreementEnrollment->getReport()->getSignDate()->format('y'));
-            $mpdf->WriteText(89, 275.6, $agreementEnrollment->getWorkTutor()->__toString());
 
             TrackingCalendarController::pdfWriteFixedPosHTML(
                 $mpdf,
